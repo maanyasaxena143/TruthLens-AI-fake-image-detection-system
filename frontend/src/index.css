@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  background: #020B18;
+  color: #E8F4FD;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.blink {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+.glass-card {
+  background: rgba(5, 15, 30, 0.85);
+  border: 1px solid #0A2540;
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid #00E5FF;
+  border-left: 2px solid #00E5FF;
+  pointer-events: none;
+}
+
+.glass-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-bottom: 2px solid #00E5FF;
+  border-right: 2px solid #00E5FF;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: #00E5FF;
+  color: #020B18;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #00B8CC;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #00E5FF;
+  color: #00E5FF;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.terminal-input {
+  background: #071525;
+  border: 1px solid #0A2540;
+  color: #E8F4FD;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-input:focus {
+  outline: none;
+  border-color: #00E5FF;
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050F1E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0A2540;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00E5FF;
+}
+
+.scanline-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+.watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-35deg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  color: rgba(255, 0, 64, 0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.ticker {
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
